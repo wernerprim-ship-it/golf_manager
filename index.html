@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Golf-Turnier V 13.11.26</title>
+    <title>Golf-Turnier V 15.11.26</title>
 
     <!-- PWA Meta-Tags & Manifest -->
     <link rel="manifest" href="manifest.json">
@@ -920,6 +920,7 @@
             color: #0284c7;
             font-weight: 600;
             text-decoration: underline;
+            cursor: pointer;
         }
 
         .info-box a:hover {
@@ -1087,6 +1088,14 @@
         }
 
         .btn-modal-confirm:hover { background: #dc2626; }
+
+        /* WIKI CONTENT STYLING */
+        #wiki-help-content h2 { font-size: 18px; color: var(--primary); margin: 16px 0 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+        #wiki-help-content h3 { font-size: 15px; color: var(--text); margin: 14px 0 6px 0; }
+        #wiki-help-content h4 { font-size: 14px; color: var(--primary); margin: 12px 0 4px 0; }
+        #wiki-help-content ul { margin: 6px 0 12px 20px; padding: 0; }
+        #wiki-help-content li { margin-bottom: 4px; }
+        #wiki-help-content code { background: var(--bg-main); padding: 2px 5px; border-radius: 4px; font-family: monospace; font-size: 12px; border: 1px solid var(--border); }
 
         @media (max-width: 900px) {
             body { flex-direction: column; overflow: auto; height: auto; }
@@ -1321,7 +1330,7 @@
                 <button class="csv-import-btn" onclick="document.getElementById('import-csv-file').click()">📥 CSV-Ergebnisse importieren</button>
                 
                 <button class="csv-btn" style="background:#059669 !important;" onclick="exportLeaderboardExcel()">📗 Bestenliste (Excel)</button>
-                <button class="csv-btn" onclick="exportSingleResultsExcel()">📗 Einzelergebnisse (Excel)</button>
+                <button class="csv-btn" style="background:#059669 !important;" onclick="exportSingleResultsExcel()">📗 Einzelergebnisse (Excel)</button>
                 
                 <button class="backup-btn" style="background:#ef4444 !important; margin-top:10px;" onclick="deleteAllRounds()">🚨 Alle Runden des Turniers löschen</button>
                 <button class="backup-btn" style="background:#dc2626 !important; margin-top:6px;" onclick="deleteAllPlayers()">🚨 ALLE SPIELER LÖSCHEN</button>
@@ -1381,7 +1390,7 @@
 
                 <div class="info-box">
                     ℹ️ <strong>Eclectic-Turnier:</strong> Es wird das jeweils beste Ergebnis eines Spielers an jedem Loch über alle absolvierten Runden gewertet. 
-                     <a href="https://github.com/wernerprim-ship-it/golf_manager/wiki/Home-Golf-Eclectic-Manager" target="_blank" rel="noopener">.</a>.
+   			<a href="https://github.com/wernerprim-ship-it/golf_manager/wiki/Home-Golf-Eclectic-Manager" target="_blank" rel="noopener">📖 Hilfe öffnen </a>	
                 </div>
                 
                 <div class="sub-tabs">
@@ -1545,7 +1554,7 @@
             <div class="card">
                 <h3>🦅 Birdie- & Score-Verteilung der Eclectic-Serie</h3>
                 <div class="info-box">
-                    Übersicht aller erzielten Score-Kategorien (auf Basis aller gespielten Einzellöcher der Turnierserie).
+                    Übersicht aller erzielten Score-Kategorien (auf Basis aller gespielten Einzellöcher der Turnierserie). Sortiert nach der Gesamtsumme aus <strong>Eagles, Birdies und Pars</strong>.
                 </div>
                 <div class="table-responsive">
                     <table id="stats-awards-table">
@@ -1558,7 +1567,7 @@
                                 <th>⚪ Pars (0)</th>
                                 <th>🟠 Bogeys (+1)</th>
                                 <th>🔴 Double Bogey+ (+2)</th>
-                                <th>Gesamt Birdie/Eagle</th>
+                                <th>Gesamt (Eagle/Birdie/Par)</th>
                             </tr>
                         </thead>
                         <tbody id="stats-awards-tbody"></tbody>
@@ -1756,6 +1765,22 @@
             </div>
         </div>
 
+    </div>
+
+    <!-- WIKI HILFE MODAL (NUR LESEZUGRIFF) -->
+    <div id="wiki-help-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeWikiHelp()">
+        <div class="modal-card" style="max-width: 750px; max-height: 85vh; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+                <h3 style="margin: 0; color: var(--primary); font-size: 18px;">📖 Eclectic Manager – Anleitung</h3>
+                <button onclick="closeWikiHelp()" style="background: transparent; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">✖</button>
+            </div>
+            <div id="wiki-help-content" style="overflow-y: auto; padding-right: 8px; line-height: 1.6; font-size: 14px; color: var(--text);">
+                Lade Anleitung...
+            </div>
+            <div class="modal-actions" style="border-top: 1px solid var(--border); padding-top: 12px;">
+                <button class="btn-submit" style="padding: 8px 18px;" onclick="closeWikiHelp()">Schließen</button>
+            </div>
+        </div>
     </div>
 
     <!-- DELETE PLAYER CONFIRMATION MODAL -->
@@ -2833,6 +2858,9 @@
                     };
                 }
 
+                // Gesamtsumme aus Eagle, Birdie und Par
+                const totalEBP = counts.eagle + counts.birdie + counts.par;
+
                 if (rounds.length > 0) {
                     playerAwards.push({
                         id: player.id,
@@ -2842,7 +2870,8 @@
                         par: counts.par,
                         bogey: counts.bogey,
                         dbogey: counts.dbogey,
-                        totalBE: totalBirdiesEagles
+                        totalBE: totalBirdiesEagles,
+                        totalEBP: totalEBP
                     });
 
                     let ecBruttoSum = 0, ecComplete = true;
@@ -2878,14 +2907,20 @@
             document.getElementById('highlight-best-improvement').innerText = bestImprovement.diff > 0 ? `-${bestImprovement.diff} Schläge` : '-';
             document.getElementById('highlight-best-improvement-sub').innerText = bestImprovement.diff > 0 ? `${escapeHTML(bestImprovement.player)} an ${bestImprovement.hole}` : 'Keine Verbesserung';
 
-            // TABELLE: BIRDIE & EAGLE VERTEILUNG
+            // TABELLE: BIRDIE & EAGLE & PAR VERTEILUNG
             const awardsTbody = document.getElementById('stats-awards-tbody');
             if (awardsTbody) {
                 awardsTbody.innerHTML = '';
                 if (playerAwards.length === 0) {
                     awardsTbody.innerHTML = `<tr><td colspan="8" style="padding:16px; color:var(--text-muted);">Keine Rundendaten für das aktive Turnier vorhanden.</td></tr>`;
                 } else {
-                    playerAwards.sort((a, b) => b.totalBE - a.totalBE || b.birdie - a.birdie);
+                    playerAwards.sort((a, b) => 
+                        b.totalEBP - a.totalEBP || 
+                        b.eagle - a.eagle || 
+                        b.birdie - a.birdie || 
+                        b.par - a.par
+                    );
+
                     playerAwards.forEach((p, idx) => {
                         const isCurrent = p.id === appState.activePlayerId ? 'highlight-row' : '';
                         const tr = document.createElement('tr');
@@ -2898,7 +2933,7 @@
                             <td><span class="score-par">${p.par}</span></td>
                             <td><span class="score-bogey">${p.bogey}</span></td>
                             <td><span class="score-dbogey">${p.dbogey}</span></td>
-                            <td><span class="badge" style="background:var(--primary); color:white; font-size:12px;">${p.totalBE}</span></td>
+                            <td><span class="badge" style="background:var(--primary); color:white; font-size:12px;">${p.totalEBP}</span></td>
                         `;
                         awardsTbody.appendChild(tr);
                     });
@@ -4255,6 +4290,50 @@
             const workbook = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(workbook, worksheet, "Einzelergebnisse");
             XLSX.writeFile(workbook, `einzelergebnisse_${range}_${mode}.xlsx`);
+        }
+
+        /* WIKI HILFE MODAL (NUR LESEZUGRIFF IN DER APP) */
+        async function openWikiHelp(event) {
+            if (event) event.preventDefault();
+            const modal = document.getElementById('wiki-help-modal');
+            const contentEl = document.getElementById('wiki-help-content');
+            
+            if (!modal || !contentEl) return;
+            modal.classList.remove('hidden');
+            contentEl.innerHTML = '<p style="color: var(--text-muted);">Lade Wiki-Inhalt...</p>';
+
+            const wikiRawUrl = 'https://raw.githubusercontent.com/wiki/wernerprim-ship-it/golf_manager/Home-Golf-Eclectic-Manager.md';
+
+            try {
+                const response = await fetch(wikiRawUrl);
+                if (!response.ok) throw new Error('Wiki-Seite konnte nicht geladen werden');
+                const markdownText = await response.text();
+                contentEl.innerHTML = parseSimpleMarkdown(markdownText);
+            } catch (error) {
+                contentEl.innerHTML = `
+                    <p style="color: #ef4444;">Die Hilfe konnte nicht direkt geladen werden (eventuell offline oder privates Repository).</p>
+                    <p><a href="https://github.com/wernerprim-ship-it/golf_manager/wiki/Home-Golf-Eclectic-Manager" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600;">Stattdessen im Browser öffnen ↗</a></p>
+                `;
+            }
+        }
+
+        function closeWikiHelp() {
+            const modal = document.getElementById('wiki-help-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function parseSimpleMarkdown(md) {
+            let html = escapeHTML(md)
+                .replace(/^### (.*$)/gim, '<h4>$1</h4>')
+                .replace(/^## (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^# (.*$)/gim, '<h2>$1</h2>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/^\s*[-*]\s+(.*)$/gim, '<li>$1</li>')
+                .replace(/\n\n/g, '<br><br>')
+                .replace(/\n/g, '<br>');
+            return html;
         }
 
         window.addEventListener('resize', () => {
