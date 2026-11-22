@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Golf-Turnier V 15.11.26</title>
+    <title>Golf-Turnier V 21.11.26</title>
 
     <!-- PWA Meta-Tags & Manifest -->
     <link rel="manifest" href="manifest.json">
@@ -859,6 +859,28 @@
             border-color: var(--primary);
         }
 
+
+        .incomplete-badge {
+            font-size: 10px;
+            background: rgba(234, 88, 12, 0.15);
+            color: #ea580c;
+            border: 1px solid rgba(234, 88, 12, 0.3);
+            padding: 2px 6px;
+            border-radius: 6px;
+            margin-left: 6px;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+        body.dark-mode .incomplete-badge {
+            background: rgba(251, 146, 60, 0.2);
+            color: #fdba74;
+        }
+        .quick-score-btn.active-kbd {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
         .quick-score-btn small {
             font-size: 10px;
             font-weight: 400;
@@ -920,7 +942,6 @@
             color: #0284c7;
             font-weight: 600;
             text-decoration: underline;
-            cursor: pointer;
         }
 
         .info-box a:hover {
@@ -1088,14 +1109,6 @@
         }
 
         .btn-modal-confirm:hover { background: #dc2626; }
-
-        /* WIKI CONTENT STYLING */
-        #wiki-help-content h2 { font-size: 18px; color: var(--primary); margin: 16px 0 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
-        #wiki-help-content h3 { font-size: 15px; color: var(--text); margin: 14px 0 6px 0; }
-        #wiki-help-content h4 { font-size: 14px; color: var(--primary); margin: 12px 0 4px 0; }
-        #wiki-help-content ul { margin: 6px 0 12px 20px; padding: 0; }
-        #wiki-help-content li { margin-bottom: 4px; }
-        #wiki-help-content code { background: var(--bg-main); padding: 2px 5px; border-radius: 4px; font-family: monospace; font-size: 12px; border: 1px solid var(--border); }
 
         @media (max-width: 900px) {
             body { flex-direction: column; overflow: auto; height: auto; }
@@ -1301,7 +1314,7 @@
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
 
     <div class="sidebar" id="app-sidebar">
-        <h2>🏌️ Eclectic Manager</h2>
+        <h2>🏌️ Golf Manager</h2>
         
         <div class="form-group">
             <label for="new-player-name">NEUEN SPIELER HINZUFÜGEN:</label>
@@ -1330,7 +1343,7 @@
                 <button class="csv-import-btn" onclick="document.getElementById('import-csv-file').click()">📥 CSV-Ergebnisse importieren</button>
                 
                 <button class="csv-btn" style="background:#059669 !important;" onclick="exportLeaderboardExcel()">📗 Bestenliste (Excel)</button>
-                <button class="csv-btn" style="background:#059669 !important;" onclick="exportSingleResultsExcel()">📗 Einzelergebnisse (Excel)</button>
+                <button class="csv-btn" onclick="exportSingleResultsExcel()">📗 Einzelergebnisse (Excel)</button>
                 
                 <button class="backup-btn" style="background:#ef4444 !important; margin-top:10px;" onclick="deleteAllRounds()">🚨 Alle Runden des Turniers löschen</button>
                 <button class="backup-btn" style="background:#dc2626 !important; margin-top:6px;" onclick="deleteAllPlayers()">🚨 ALLE SPIELER LÖSCHEN</button>
@@ -1390,7 +1403,7 @@
 
                 <div class="info-box">
                     ℹ️ <strong>Eclectic-Turnier:</strong> Es wird das jeweils beste Ergebnis eines Spielers an jedem Loch über alle absolvierten Runden gewertet. 
-   			<a href="https://github.com/wernerprim-ship-it/golf_manager/wiki/Home-Golf-Eclectic-Manager" target="_blank" rel="noopener">📖 Hilfe öffnen </a>	
+                     <a href="https://github.com/wernerprim-ship-it/golf_manager/wiki/Home-Golf-Eclectic-Manager" target="_blank" rel="noopener"> Hilfe</a> 
                 </div>
                 
                 <div class="sub-tabs">
@@ -1426,6 +1439,15 @@
                         <label for="singles-date-filter">Spieldatum:</label>
                         <select id="singles-date-filter" onchange="renderSinglesTable()">
                             <option value="ALL">-- Alle Daten --</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="singles-sort-select">Sortierung:</label>
+                        <select id="singles-sort-select" onchange="renderSinglesTable()">
+                            <option value="date-desc">Datum (Neueste zuerst)</option>
+                            <option value="brutto-asc">Brutto-Ergebnis (Beste zuerst)</option>
+                            <option value="netto-desc">Netto-Punkte (Beste zuerst)</option>
                         </select>
                     </div>
 
@@ -1554,7 +1576,7 @@
             <div class="card">
                 <h3>🦅 Birdie- & Score-Verteilung der Eclectic-Serie</h3>
                 <div class="info-box">
-                    Übersicht aller erzielten Score-Kategorien (auf Basis aller gespielten Einzellöcher der Turnierserie). Sortiert nach der Gesamtsumme aus <strong>Eagles, Birdies und Pars</strong>.
+                    Übersicht aller erzielten Score-Kategorien (auf Basis aller gespielten Einzellöcher der Turnierserie).
                 </div>
                 <div class="table-responsive">
                     <table id="stats-awards-table">
@@ -1567,7 +1589,7 @@
                                 <th>⚪ Pars (0)</th>
                                 <th>🟠 Bogeys (+1)</th>
                                 <th>🔴 Double Bogey+ (+2)</th>
-                                <th>Gesamt (Eagle/Birdie/Par)</th>
+                                <th>Gesamt Birdie/Eagle</th>
                             </tr>
                         </thead>
                         <tbody id="stats-awards-tbody"></tbody>
@@ -1680,25 +1702,33 @@
                 </div>
 
                 <div class="quick-score-bar">
-                    <button class="quick-score-btn" onclick="applyQuickScore(-1)">
+                    <button type="button" class="quick-score-btn" title="Vorheriges Loch" onclick="navigateHole(-1)">
+                        <span>◀</span>
+                        <small>Zurück</small>
+                    </button>
+                    <button type="button" class="quick-score-btn" onclick="applyQuickScore(-1)">
                         <span>-1</span>
                         <small>Birdie / -1</small>
                     </button>
-                    <button class="quick-score-btn" style="border-color: var(--text); color: var(--text);" onclick="applyQuickScore(0)">
+                    <button type="button" class="quick-score-btn" style="border-color: var(--text); color: var(--text);" onclick="applyQuickScore(0)">
                         <span>PAR</span>
                         <small>Par-Wert</small>
                     </button>
-                    <button class="quick-score-btn" onclick="applyQuickScore(1)">
+                    <button type="button" class="quick-score-btn" onclick="applyQuickScore(1)">
                         <span>+1</span>
                         <small>Bogey / +1</small>
                     </button>
-                    <button class="quick-score-btn" onclick="applyQuickScore(2)">
+                    <button type="button" class="quick-score-btn" onclick="applyQuickScore(2)">
                         <span>+2</span>
                         <small>Dbl Bogey</small>
                     </button>
-                    <button class="quick-score-btn" style="color: #ef4444;" onclick="applyQuickScore('clear')">
+                    <button type="button" class="quick-score-btn" style="color: #ef4444;" onclick="applyQuickScore('clear')">
                         <span>⌫</span>
                         <small>Löschen</small>
+                    </button>
+                    <button type="button" id="btn-toggle-kbd" class="quick-score-btn" title="Handy-Tastatur ein-/ausschalten" onclick="toggleMobileKeyboard()">
+                        <span>⌨️</span>
+                        <small id="kbd-status-text">Tastatur: Aus</small>
                     </button>
                 </div>
 
@@ -1765,22 +1795,6 @@
             </div>
         </div>
 
-    </div>
-
-    <!-- WIKI HILFE MODAL (NUR LESEZUGRIFF) -->
-    <div id="wiki-help-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeWikiHelp()">
-        <div class="modal-card" style="max-width: 750px; max-height: 85vh; display: flex; flex-direction: column;">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
-                <h3 style="margin: 0; color: var(--primary); font-size: 18px;">📖 Eclectic Manager – Anleitung</h3>
-                <button onclick="closeWikiHelp()" style="background: transparent; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">✖</button>
-            </div>
-            <div id="wiki-help-content" style="overflow-y: auto; padding-right: 8px; line-height: 1.6; font-size: 14px; color: var(--text);">
-                Lade Anleitung...
-            </div>
-            <div class="modal-actions" style="border-top: 1px solid var(--border); padding-top: 12px;">
-                <button class="btn-submit" style="padding: 8px 18px;" onclick="closeWikiHelp()">Schließen</button>
-            </div>
-        </div>
     </div>
 
     <!-- DELETE PLAYER CONFIRMATION MODAL -->
@@ -1923,8 +1937,31 @@
         let isLocalSave = false;
         let editingRoundId = null;
         let pendingDeletePlayerId = null;
+        let mobileKeyboardEnabled = false;
+        let resizeDebounceTimer = null;
 
         window.saveToFirebase = function() {};
+
+        function verifyAdminAction(actionDescription) {
+            const storedPin = localStorage.getItem('eclectic_admin_pin');
+            if (!storedPin) {
+                const newPin = prompt(`🔐 Sicherheits-Schutz (${actionDescription}):\nEs wurde noch kein Admin-PIN festgelegt. Bitte lege jetzt einen 4-stelligen PIN fest (oder gib '1234' ein):`);
+                if (!newPin || newPin.trim().length < 4) {
+                    alert("❌ Abgebrochen: Der PIN muss mindestens 4 Zeichen lang sein.");
+                    return false;
+                }
+                localStorage.setItem('eclectic_admin_pin', newPin.trim());
+                alert("✅ Admin-PIN gespeichert. Bitte merke dir diesen PIN für zukünftige Löschaktionen.");
+                return true;
+            }
+            const enteredPin = prompt(`🔐 Sicherheitsabfrage (${actionDescription}):\nBitte gib deinen Admin-PIN ein:`);
+            if (enteredPin === null) return false;
+            if (enteredPin.trim() !== storedPin) {
+                alert("❌ Falscher Admin-PIN! Aktion wurde abgebrochen.");
+                return false;
+            }
+            return true;
+        }
 
         function triggerHapticFeedback() {
             if ('vibrate' in navigator) {
@@ -2061,15 +2098,15 @@
             const profile = {
                 brutto: Array(18).fill(null),
                 netto: Array(18).fill(null),
-                dates: Array(18).fill(null),
-                hcpUsed: Array(18).fill(null)
+                bruttoDates: Array(18).fill(null),
+                bruttoHcpUsed: Array(18).fill(null),
+                nettoDates: Array(18).fill(null),
+                nettoHcpUsed: Array(18).fill(null),
+                nettoBestBruttoTiebreak: Array(18).fill(null)
             };
 
             const rounds = getActiveTournamentRounds(player);
             if (rounds.length === 0) return profile;
-
-            const globalSelect = document.getElementById('global-mode-select');
-            const globalMode = globalSelect ? globalSelect.value : 'brutto';
 
             rounds.forEach(round => {
                 if (!round || !round.scores) return;
@@ -2084,19 +2121,16 @@
 
                     if (profile.brutto[i] === null || score < profile.brutto[i]) {
                         profile.brutto[i] = score;
-                        if (globalMode === 'brutto') {
-                            profile.dates[i] = round.date;
-                            profile.hcpUsed[i] = round.hcp;
-                        }
+                        profile.bruttoDates[i] = round.date;
+                        profile.bruttoHcpUsed[i] = round.hcp;
                     }
 
                     if (profile.netto[i] === null || netPoints > profile.netto[i] || 
-                       (netPoints === profile.netto[i] && (profile.brutto[i] !== null && score < profile.brutto[i]))) {
+                       (netPoints === profile.netto[i] && (profile.nettoBestBruttoTiebreak[i] === null || score < profile.nettoBestBruttoTiebreak[i]))) {
                         profile.netto[i] = netPoints;
-                        if (globalMode === 'netto') {
-                            profile.dates[i] = round.date;
-                            profile.hcpUsed[i] = round.hcp;
-                        }
+                        profile.nettoBestBruttoTiebreak[i] = score;
+                        profile.nettoDates[i] = round.date;
+                        profile.nettoHcpUsed[i] = round.hcp;
                     }
                 }
             });
@@ -2212,6 +2246,7 @@
         function changeActiveTournament(tournamentId) {
             if (!appState.tournaments[tournamentId]) return;
             appState.activeTournamentId = tournamentId;
+            generateAddScoreInputs();
             saveToStorage();
             updateViews();
         }
@@ -2247,6 +2282,7 @@
             const tourney = appState.tournaments[tournamentId];
             if (!tourney) return;
 
+            if (!verifyAdminAction(`Turnier "${tourney.name}" löschen`)) return;
             if (!confirm(`Möchten Sie das Turnier "${tourney.name}" und alle zugehörigen Rundenergebnisse wirklich unwiderruflich löschen?`)) return;
 
             delete appState.tournaments[tournamentId];
@@ -2446,8 +2482,10 @@
         function resetSinglesFilters() {
             const playerFilter = document.getElementById('singles-player-filter');
             const dateFilter = document.getElementById('singles-date-filter');
+            const sortSelect = document.getElementById('singles-sort-select');
             if (playerFilter) playerFilter.value = 'ALL';
             if (dateFilter) dateFilter.value = 'ALL';
+            if (sortSelect) sortSelect.value = 'date-desc';
             renderSinglesTable();
         }
 
@@ -2512,6 +2550,7 @@
         }
 
         function deleteAllPlayers() {
+            if (!verifyAdminAction("Alle Spieler löschen")) return;
             const modal = document.getElementById('delete-all-players-modal');
             const input = document.getElementById('delete-all-players-input');
             if (input) input.value = '';
@@ -2561,45 +2600,60 @@
             }
             html += `<th>Gesamt (${mode === 'brutto' ? 'Schläge' : 'Punkte'})</th></tr></thead><tbody>`;
             
+            const expectedHoles = end - start;
             let rankedPlayers = Object.values(appState.players || {}).map(player => {
                 const profile = getEclecticProfile(player.id);
                 let total = 0;
-                let hasPlayed = false;
+                let playedHoles = 0;
                 for (let i = start; i < end; i++) {
                     const val = mode === 'brutto' ? profile.brutto[i] : profile.netto[i];
-                    if (val !== null) { total += val; hasPlayed = true; }
+                    if (val !== null) { 
+                        total += val; 
+                        playedHoles++; 
+                    }
                 }
                 return {
                     id: player.id,
                     name: player.name,
                     profile: profile,
-                    total: hasPlayed ? total : (mode === 'brutto' ? Infinity : -1),
-                    hasPlayed: hasPlayed
+                    total: playedHoles > 0 ? total : (mode === 'brutto' ? Infinity : -1),
+                    playedHoles: playedHoles,
+                    isComplete: playedHoles === expectedHoles
                 };
             });
             
-            rankedPlayers = rankedPlayers.filter(p => p.hasPlayed);
+            rankedPlayers = rankedPlayers.filter(p => p.playedHoles > 0);
 
             if (rankedPlayers.length === 0) {
-                html += `<tr><td colspan="${(end - start) + 3}" style="padding:16px; color:var(--text-muted);">Keine Ergebnisse für gespielte Runden im aktiven Turnier vorhanden.</td></tr></tbody>`;
+                html += `<tr><td colspan="${expectedHoles + 3}" style="padding:16px; color:var(--text-muted);">Keine Ergebnisse für gespielte Runden im aktiven Turnier vorhanden.</td></tr></tbody>`;
                 table.innerHTML = html;
                 return;
             }
 
-            rankedPlayers.sort((a, b) => mode === 'brutto' ? a.total - b.total : b.total - a.total);
+            rankedPlayers.sort((a, b) => {
+                if (mode === 'brutto') {
+                    if (a.playedHoles !== b.playedHoles) return b.playedHoles - a.playedHoles;
+                    return a.total - b.total;
+                } else {
+                    return b.total - a.total;
+                }
+            });
             
             rankedPlayers.forEach((rp, idx) => {
                 const isCurrent = rp.id === appState.activePlayerId ? 'highlight-row' : '';
-                const totalDisplay = rp.hasPlayed ? rp.total : '-';
+                const totalDisplay = rp.playedHoles > 0 ? rp.total : '-';
+                const incompleteTag = !rp.isComplete ? `<span class="incomplete-badge" title="Erst ${rp.playedHoles} von ${expectedHoles} Löchern gespielt">${rp.playedHoles}/${expectedHoles} L.</span>` : '';
                 
                 html += `<tr class="${isCurrent}">
                     <td>${idx + 1}</td>
-                    <td class="text-left"><strong>${escapeHTML(rp.name)}</strong></td>`;
+                    <td class="text-left"><strong>${escapeHTML(rp.name)}</strong>${incompleteTag}</td>`;
                     
                 for (let i = start; i < end; i++) {
                     const scoreVal = mode === 'brutto' ? rp.profile.brutto[i] : rp.profile.netto[i];
-                    const rawDate = rp.profile.dates[i] ? normalizeToGermanDate(rp.profile.dates[i]) : '';
-                    const rawHcp = rp.profile.hcpUsed[i] !== undefined ? String(rp.profile.hcpUsed[i]) : '';
+                    const dateArr = mode === 'brutto' ? rp.profile.bruttoDates : rp.profile.nettoDates;
+                    const hcpArr = mode === 'brutto' ? rp.profile.bruttoHcpUsed : rp.profile.nettoHcpUsed;
+                    const rawDate = dateArr[i] ? normalizeToGermanDate(dateArr[i]) : '';
+                    const rawHcp = (hcpArr[i] !== null && hcpArr[i] !== undefined) ? String(hcpArr[i]) : '';
                     
                     const dateInfo = rawDate ? escapeAttr(`Datum: ${rawDate} (HCP: ${rawHcp})`) : '';
                     const parVal = setup.par[i] || 4;
@@ -2654,7 +2708,31 @@
                 }
             });
 
+            const sortSelect = document.getElementById('singles-sort-select');
+            const sortMode = sortSelect ? sortSelect.value : 'date-desc';
+
+            allRounds.forEach(item => {
+                let sBrutto = 0, sNetto = 0, hCount = 0;
+                for (let i = start; i < end; i++) {
+                    const rawScore = item.round.scores ? item.round.scores[i] : null;
+                    if (rawScore !== null && rawScore !== undefined && rawScore > 0) {
+                        sBrutto += rawScore;
+                        sNetto += calculateStableford(rawScore, setup.par[i] || 4, setup.hcpIndex[i] || 18, item.round.hcp);
+                        hCount++;
+                    }
+                }
+                item.calcBrutto = hCount > 0 ? sBrutto : Infinity;
+                item.calcNetto = hCount > 0 ? sNetto : -1;
+                item.holeCount = hCount;
+            });
+
             allRounds.sort((a, b) => {
+                if (sortMode === 'brutto-asc') {
+                    if (a.holeCount !== b.holeCount) return b.holeCount - a.holeCount;
+                    if (a.calcBrutto !== b.calcBrutto) return a.calcBrutto - b.calcBrutto;
+                } else if (sortMode === 'netto-desc') {
+                    if (a.calcNetto !== b.calcNetto) return b.calcNetto - a.calcNetto;
+                }
                 const dateCompare = parseDateString(b.round.date) - parseDateString(a.round.date);
                 if (dateCompare !== 0) return dateCompare;
                 return (a.playerName || '').localeCompare(b.playerName || '', 'de', { sensitivity: 'base' });
@@ -2858,9 +2936,6 @@
                     };
                 }
 
-                // Gesamtsumme aus Eagle, Birdie und Par
-                const totalEBP = counts.eagle + counts.birdie + counts.par;
-
                 if (rounds.length > 0) {
                     playerAwards.push({
                         id: player.id,
@@ -2870,8 +2945,7 @@
                         par: counts.par,
                         bogey: counts.bogey,
                         dbogey: counts.dbogey,
-                        totalBE: totalBirdiesEagles,
-                        totalEBP: totalEBP
+                        totalBE: totalBirdiesEagles
                     });
 
                     let ecBruttoSum = 0, ecComplete = true;
@@ -2907,20 +2981,14 @@
             document.getElementById('highlight-best-improvement').innerText = bestImprovement.diff > 0 ? `-${bestImprovement.diff} Schläge` : '-';
             document.getElementById('highlight-best-improvement-sub').innerText = bestImprovement.diff > 0 ? `${escapeHTML(bestImprovement.player)} an ${bestImprovement.hole}` : 'Keine Verbesserung';
 
-            // TABELLE: BIRDIE & EAGLE & PAR VERTEILUNG
+            // TABELLE: BIRDIE & EAGLE VERTEILUNG
             const awardsTbody = document.getElementById('stats-awards-tbody');
             if (awardsTbody) {
                 awardsTbody.innerHTML = '';
                 if (playerAwards.length === 0) {
                     awardsTbody.innerHTML = `<tr><td colspan="8" style="padding:16px; color:var(--text-muted);">Keine Rundendaten für das aktive Turnier vorhanden.</td></tr>`;
                 } else {
-                    playerAwards.sort((a, b) => 
-                        b.totalEBP - a.totalEBP || 
-                        b.eagle - a.eagle || 
-                        b.birdie - a.birdie || 
-                        b.par - a.par
-                    );
-
+                    playerAwards.sort((a, b) => b.totalBE - a.totalBE || b.birdie - a.birdie);
                     playerAwards.forEach((p, idx) => {
                         const isCurrent = p.id === appState.activePlayerId ? 'highlight-row' : '';
                         const tr = document.createElement('tr');
@@ -2933,7 +3001,7 @@
                             <td><span class="score-par">${p.par}</span></td>
                             <td><span class="score-bogey">${p.bogey}</span></td>
                             <td><span class="score-dbogey">${p.dbogey}</span></td>
-                            <td><span class="badge" style="background:var(--primary); color:white; font-size:12px;">${p.totalEBP}</span></td>
+                            <td><span class="badge" style="background:var(--primary); color:white; font-size:12px;">${p.totalBE}</span></td>
                         `;
                         awardsTbody.appendChild(tr);
                     });
@@ -3531,6 +3599,7 @@
         }
 
         function deleteAllRounds() {
+            if (!verifyAdminAction("Alle Runden des Turniers löschen")) return;
             const activeTourney = appState.tournaments[appState.activeTournamentId];
             const tourneyName = activeTourney ? activeTourney.name : "aktuellen Turnier";
 
@@ -3584,6 +3653,8 @@
         function createScoreInputHTML(index) {
             const setup = getCurrentCourseSetup();
             const holePar = setup.par[index] || 4;
+            const isTouchDevice = window.innerWidth <= 900;
+            const roAttr = (isTouchDevice && !mobileKeyboardEnabled) ? 'readonly' : '';
             return `
                 <div class="score-field">
                     <label>Loch ${index + 1} <small style="opacity:0.7;">(P:${escapeHTML(holePar)})</small></label>
@@ -3594,9 +3665,47 @@
                            inputmode="numeric" 
                            pattern="[0-9]*" 
                            placeholder="${escapeHTML(holePar)}" 
+                           ${roAttr}
+                           onclick="setActiveHoleIndex(${index})"
                            onfocus="setActiveHoleIndex(${index})"
                            oninput="handleScoreInput(event, ${index})">
                 </div>`;
+        }
+
+        function toggleMobileKeyboard() {
+            mobileKeyboardEnabled = !mobileKeyboardEnabled;
+            const btn = document.getElementById('btn-toggle-kbd');
+            const label = document.getElementById('kbd-status-text');
+            if (btn) btn.classList.toggle('active-kbd', mobileKeyboardEnabled);
+            if (label) label.innerText = mobileKeyboardEnabled ? 'Tastatur: Ein' : 'Tastatur: Aus';
+            
+            const isTouchDevice = window.innerWidth <= 900;
+            for (let i = 0; i < 18; i++) {
+                const el = document.getElementById(`input-hole-${i}`);
+                if (el) {
+                    if (isTouchDevice && !mobileKeyboardEnabled) {
+                        el.setAttribute('readonly', 'readonly');
+                    } else {
+                        el.removeAttribute('readonly');
+                    }
+                }
+            }
+            const currEl = document.getElementById(`input-hole-${currentFocusedHoleIndex}`);
+            if (currEl && mobileKeyboardEnabled) currEl.focus();
+        }
+
+        function navigateHole(delta) {
+            triggerHapticFeedback();
+            const targetIdx = Math.max(0, Math.min(17, currentFocusedHoleIndex + delta));
+            if (targetIdx < 9) switchSubTab('add', 'front');
+            else switchSubTab('add', 'back');
+            setTimeout(() => {
+                const targetInput = document.getElementById(`input-hole-${targetIdx}`);
+                if (targetInput) {
+                    if (mobileKeyboardEnabled || window.innerWidth > 900) targetInput.focus();
+                    setActiveHoleIndex(targetIdx);
+                }
+            }, 40);
         }
 
         function setActiveHoleIndex(index) {
@@ -3825,11 +3934,11 @@
             for (let i = start; i < end; i++) { html += `<th>Loch ${i+1}</th>`; }
             html += `</tr></thead><tbody><tr><td class="text-left"><strong>PAR-Vorgabe</strong></td>`;
             for (let i = start; i < end; i++) {
-                html += `<td><input type="number" id="setup-par-${i}" value="${escapeHTML(setup.par[i] || 4)}" min="3" max="6" style="width:50px; text-align:center; padding:6px; border-radius:4px; border:1px solid var(--border); background: var(--input-bg); color: var(--text);"></td>`;
+                html += `<td><input type="number" id="setup-par-${i}" onchange="saveSetupQuietly()" value="${escapeHTML(setup.par[i] || 4)}" min="3" max="6" style="width:50px; text-align:center; padding:6px; border-radius:4px; border:1px solid var(--border); background: var(--input-bg); color: var(--text);"></td>`;
             }
             html += `</tr><tr><td class="text-left"><strong>HCPI-Schwierigkeitsindex (1-18)</strong></td>`;
             for (let i = start; i < end; i++) {
-                html += `<td><input type="number" id="setup-hcpi-${i}" value="${escapeHTML(setup.hcpIndex[i] || (i + 1))}" min="1" max="18" style="width:50px; text-align:center; padding:6px; border-radius:4px; border:1px solid var(--border); background: var(--input-bg); color: var(--text);"></td>`;
+                html += `<td><input type="number" id="setup-hcpi-${i}" onchange="saveSetupQuietly()" value="${escapeHTML(setup.hcpIndex[i] || (i + 1))}" min="1" max="18" style="width:50px; text-align:center; padding:6px; border-radius:4px; border:1px solid var(--border); background: var(--input-bg); color: var(--text);"></td>`;
             }
             html += `</tr></tbody>`;
             table.innerHTML = html;
@@ -3975,13 +4084,19 @@
 
                         if (!playerObj.rounds) playerObj.rounds = [];
 
-                        let existingRound = playerObj.rounds.find(r => r.tournamentId === appState.activeTournamentId && normalizeToGermanDate(r.date) === germanDate);
+                        const startHoleOffset = isFront ? 0 : 9;
+                        let existingRound = playerObj.rounds.find(r => 
+                            r.tournamentId === appState.activeTournamentId && 
+                            normalizeToGermanDate(r.date) === germanDate &&
+                            r.scores.slice(startHoleOffset, startHoleOffset + 9).every(s => s === null || s === undefined)
+                        );
                         if (!existingRound) {
                             existingRound = {
                                 id: 'r_' + Date.now() + '_' + Math.floor(Math.random()*1000),
                                 tournamentId: appState.activeTournamentId,
                                 date: germanDate,
                                 hcp: rawHcp,
+                                type: '18-Loch',
                                 scores: Array(18).fill(null)
                             };
                             playerObj.rounds.push(existingRound);
@@ -3989,7 +4104,6 @@
                             existingRound.hcp = rawHcp;
                         }
 
-                        const startHoleOffset = isFront ? 0 : 9;
                         const targetIndices = isFront ? holeIndicesFront : holeIndicesBack;
 
                         for (let h = 0; h < 9; h++) {
@@ -4005,6 +4119,13 @@
                                 }
                             }
                         }
+
+                        const fCount = existingRound.scores.slice(0, 9).filter(v => v !== null && v > 0).length;
+                        const bCount = existingRound.scores.slice(9, 18).filter(v => v !== null && v > 0).length;
+                        if (fCount > 0 && bCount === 0) existingRound.type = 'Front Nine (1-9)';
+                        else if (fCount === 0 && bCount > 0) existingRound.type = 'Back Nine (10-18)';
+                        else if (fCount === 9 && bCount === 9) existingRound.type = '18-Loch';
+                        else existingRound.type = 'Teilrunde';
 
                         importedRoundsCount++;
                     }
@@ -4062,8 +4183,11 @@
             };
 
             const workbook = XLSX.utils.book_new();
+            const activeTourney = appState.tournaments[appState.activeTournamentId];
+            const tourneyTitle = activeTourney ? activeTourney.name : "Eclectic Turnier";
 
             let exportData = [];
+            exportData.push([`Turnier: ${tourneyTitle} (${mode.toUpperCase()} - ${range.toUpperCase()})`]);
             let headerRow = ["Platz", "Spieler"];
             for (let i = start; i < end; i++) headerRow.push("Loch " + (i + 1));
             headerRow.push("Gesamt (" + mode.toUpperCase() + ")");
@@ -4086,37 +4210,48 @@
             hcpiRow.push("-");
             exportData.push(hcpiRow);
 
+            const expectedHoles = end - start;
             let rankedPlayers = Object.values(appState.players || {}).map(player => {
                 const profile = getEclecticProfile(player.id);
-                let total = 0, hasPlayed = false;
+                let total = 0, playedHoles = 0;
                 for (let i = start; i < end; i++) {
                     const val = mode === 'brutto' ? profile.brutto[i] : profile.netto[i];
-                    if (val !== null) { total += val; hasPlayed = true; }
+                    if (val !== null) { total += val; playedHoles++; }
                 }
-                return { name: player.name, profile: profile, total: total, hasPlayed: hasPlayed };
+                return { name: player.name, profile: profile, total: total, playedHoles: playedHoles };
             });
 
-            rankedPlayers = rankedPlayers.filter(p => p.hasPlayed);
-            rankedPlayers.sort((a, b) => mode === 'brutto' ? a.total - b.total : b.total - a.total);
+            rankedPlayers = rankedPlayers.filter(p => p.playedHoles > 0);
+            rankedPlayers.sort((a, b) => {
+                if (mode === 'brutto') {
+                    if (a.playedHoles !== b.playedHoles) return b.playedHoles - a.playedHoles;
+                    return a.total - b.total;
+                }
+                return b.total - a.total;
+            });
 
             rankedPlayers.forEach((rp, idx) => {
-                let row = [idx + 1, rp.name];
+                const labelName = rp.playedHoles < expectedHoles ? `${rp.name} (${rp.playedHoles}/${expectedHoles} L.)` : rp.name;
+                let row = [idx + 1, labelName];
                 for (let i = start; i < end; i++) {
                     const scoreVal = mode === 'brutto' ? rp.profile.brutto[i] : rp.profile.netto[i];
                     row.push(scoreVal !== null ? scoreVal : "-");
                 }
-                row.push(rp.hasPlayed ? rp.total : "-");
+                row.push(rp.playedHoles > 0 ? rp.total : "-");
                 exportData.push(row);
             });
 
             const wsLeaderboard = XLSX.utils.aoa_to_sheet(exportData);
+            if (wsLeaderboard['A1']) {
+                wsLeaderboard['A1'].s = { font: { bold: true, sz: 13, color: { rgb: "1E5338" } } };
+            }
 
             for (let col = 0; col < headerRow.length; col++) {
-                const cellAddr = XLSX.utils.encode_cell({ r: 0, c: col });
+                const cellAddr = XLSX.utils.encode_cell({ r: 1, c: col });
                 if (wsLeaderboard[cellAddr]) wsLeaderboard[cellAddr].s = headerStyle;
             }
 
-            for (let r = 1; r <= 2; r++) {
+            for (let r = 2; r <= 3; r++) {
                 for (let col = 0; col < headerRow.length; col++) {
                     const cellAddr = XLSX.utils.encode_cell({ r: r, c: col });
                     if (wsLeaderboard[cellAddr]) wsLeaderboard[cellAddr].s = setupStyle;
@@ -4124,7 +4259,7 @@
             }
 
             rankedPlayers.forEach((rp, rowIdx) => {
-                const excelRow = rowIdx + 3;
+                const excelRow = rowIdx + 4;
                 const posAddr = XLSX.utils.encode_cell({ r: excelRow, c: 0 });
                 const nameAddr = XLSX.utils.encode_cell({ r: excelRow, c: 1 });
                 if (wsLeaderboard[posAddr]) wsLeaderboard[posAddr].s = { alignment: { horizontal: "center" } };
@@ -4207,7 +4342,31 @@
                 }
             });
 
+            const sortSelect = document.getElementById('singles-sort-select');
+            const sortMode = sortSelect ? sortSelect.value : 'date-desc';
+
+            allRounds.forEach(item => {
+                let sBrutto = 0, sNetto = 0, hCount = 0;
+                for (let i = start; i < end; i++) {
+                    const rawScore = item.round.scores ? item.round.scores[i] : null;
+                    if (rawScore !== null && rawScore !== undefined && rawScore > 0) {
+                        sBrutto += rawScore;
+                        sNetto += calculateStableford(rawScore, setup.par[i] || 4, setup.hcpIndex[i] || 18, item.round.hcp);
+                        hCount++;
+                    }
+                }
+                item.calcBrutto = hCount > 0 ? sBrutto : Infinity;
+                item.calcNetto = hCount > 0 ? sNetto : -1;
+                item.holeCount = hCount;
+            });
+
             allRounds.sort((a, b) => {
+                if (sortMode === 'brutto-asc') {
+                    if (a.holeCount !== b.holeCount) return b.holeCount - a.holeCount;
+                    if (a.calcBrutto !== b.calcBrutto) return a.calcBrutto - b.calcBrutto;
+                } else if (sortMode === 'netto-desc') {
+                    if (a.calcNetto !== b.calcNetto) return b.calcNetto - a.calcNetto;
+                }
                 const dateCompare = parseDateString(b.round.date) - parseDateString(a.round.date);
                 if (dateCompare !== 0) return dateCompare;
                 return (a.playerName || '').localeCompare(b.playerName || '', 'de', { sensitivity: 'base' });
@@ -4292,55 +4451,14 @@
             XLSX.writeFile(workbook, `einzelergebnisse_${range}_${mode}.xlsx`);
         }
 
-        /* WIKI HILFE MODAL (NUR LESEZUGRIFF IN DER APP) */
-        async function openWikiHelp(event) {
-            if (event) event.preventDefault();
-            const modal = document.getElementById('wiki-help-modal');
-            const contentEl = document.getElementById('wiki-help-content');
-            
-            if (!modal || !contentEl) return;
-            modal.classList.remove('hidden');
-            contentEl.innerHTML = '<p style="color: var(--text-muted);">Lade Wiki-Inhalt...</p>';
-
-            const wikiRawUrl = 'https://raw.githubusercontent.com/wiki/wernerprim-ship-it/golf_manager/Home-Golf-Eclectic-Manager.md';
-
-            try {
-                const response = await fetch(wikiRawUrl);
-                if (!response.ok) throw new Error('Wiki-Seite konnte nicht geladen werden');
-                const markdownText = await response.text();
-                contentEl.innerHTML = parseSimpleMarkdown(markdownText);
-            } catch (error) {
-                contentEl.innerHTML = `
-                    <p style="color: #ef4444;">Die Hilfe konnte nicht direkt geladen werden (eventuell offline oder privates Repository).</p>
-                    <p><a href="https://github.com/wernerprim-ship-it/golf_manager/wiki/Home-Golf-Eclectic-Manager" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600;">Stattdessen im Browser öffnen ↗</a></p>
-                `;
-            }
-        }
-
-        function closeWikiHelp() {
-            const modal = document.getElementById('wiki-help-modal');
-            if (modal) modal.classList.add('hidden');
-        }
-
-        function parseSimpleMarkdown(md) {
-            let html = escapeHTML(md)
-                .replace(/^### (.*$)/gim, '<h4>$1</h4>')
-                .replace(/^## (.*$)/gim, '<h3>$1</h3>')
-                .replace(/^# (.*$)/gim, '<h2>$1</h2>')
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                .replace(/`([^`]+)`/g, '<code>$1</code>')
-                .replace(/^\s*[-*]\s+(.*)$/gim, '<li>$1</li>')
-                .replace(/\n\n/g, '<br><br>')
-                .replace(/\n/g, '<br>');
-            return html;
-        }
-
         window.addEventListener('resize', () => {
-            if (appState.currentMainTab === 'matrix' && appState.chartsExpanded) {
-                const modeSelect = document.getElementById('global-mode-select');
-                renderCharts(modeSelect ? modeSelect.value : 'brutto');
-            }
+            if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
+            resizeDebounceTimer = setTimeout(() => {
+                if (appState.currentMainTab === 'matrix' && appState.chartsExpanded) {
+                    const modeSelect = document.getElementById('global-mode-select');
+                    renderCharts(modeSelect ? modeSelect.value : 'brutto');
+                }
+            }, 150);
         });
 
         window.onload = function() {
@@ -4379,7 +4497,7 @@
     <!-- FIREBASE CLOUD FIRESTORE INTEGRATION -->
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-      import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+      import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, updateDoc, deleteField, onSnapshot } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
       const firebaseConfig = {
         apiKey: "AIzaSyDeZUcvBhnMDOjeNnG954p7L653w1oFCB8",
@@ -4392,7 +4510,9 @@
       };
 
       const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
+      const db = initializeFirestore(app, {
+          localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+      });
       const docRef = doc(db, "eclectic", "turnier_daten");
 
       function setSyncStatus(isOnline) {
@@ -4400,28 +4520,61 @@
           if (dot) {
               dot.classList.toggle('online', isOnline);
               dot.classList.toggle('offline', !isOnline);
-              dot.title = isOnline ? "Firebase verbunden" : "Offline / Keine Verbindung";
+              dot.title = isOnline ? "Firebase verbunden (Offline-Cache aktiv)" : "Offline-Modus (Änderungen werden lokal gepuffert)";
           }
       }
 
       let firebaseSaveTimeout = null;
+      let lastSyncedPlayerIds = new Set();
+      let lastSyncedTournamentIds = new Set();
 
       window.saveToFirebase = function(stateData) {
           if (firebaseSaveTimeout) clearTimeout(firebaseSaveTimeout);
           
           firebaseSaveTimeout = setTimeout(async () => {
               try {
-                  await setDoc(docRef, {
-                      tournaments: stateData.tournaments || {},
-                      activeTournamentId: stateData.activeTournamentId || "t_default",
-                      players: stateData.players || {}
+                  const updates = {
+                      activeTournamentId: stateData.activeTournamentId || "t_default"
+                  };
+
+                  const currentTourneyIds = new Set(Object.keys(stateData.tournaments || {}));
+                  currentTourneyIds.forEach(tid => {
+                      updates[`tournaments.${tid}`] = stateData.tournaments[tid];
                   });
+                  lastSyncedTournamentIds.forEach(oldTid => {
+                      if (!currentTourneyIds.has(oldTid)) {
+                          updates[`tournaments.${oldTid}`] = deleteField();
+                      }
+                  });
+
+                  const currentPlayerIds = new Set(Object.keys(stateData.players || {}));
+                  currentPlayerIds.forEach(pid => {
+                      updates[`players.${pid}`] = stateData.players[pid];
+                  });
+                  lastSyncedPlayerIds.forEach(oldPid => {
+                      if (!currentPlayerIds.has(oldPid)) {
+                          updates[`players.${oldPid}`] = deleteField();
+                      }
+                  });
+
+                  try {
+                      await updateDoc(docRef, updates);
+                  } catch (updateErr) {
+                      await setDoc(docRef, {
+                          tournaments: stateData.tournaments || {},
+                          activeTournamentId: stateData.activeTournamentId || "t_default",
+                          players: stateData.players || {}
+                      });
+                  }
+
+                  lastSyncedPlayerIds = currentPlayerIds;
+                  lastSyncedTournamentIds = currentTourneyIds;
                   setSyncStatus(true);
               } catch (e) {
                   console.error("Fehler beim Speichern in Firebase: ", e);
                   setSyncStatus(false);
               }
-          }, 500);
+          }, 400);
       };
 
       onSnapshot(docRef, (docSnap) => {
@@ -4432,9 +4585,13 @@
           if (docSnap.exists()) {
               const data = docSnap.data();
               if (data && data.players) {
-                  if (data.tournaments) appState.tournaments = data.tournaments;
+                  if (data.tournaments) {
+                      appState.tournaments = data.tournaments;
+                      lastSyncedTournamentIds = new Set(Object.keys(data.tournaments));
+                  }
                   if (data.activeTournamentId) appState.activeTournamentId = data.activeTournamentId;
                   appState.players = data.players;
+                  lastSyncedPlayerIds = new Set(Object.keys(data.players));
                   
                   ensureDataIntegrity();
                   
