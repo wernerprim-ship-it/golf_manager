@@ -1199,19 +1199,15 @@
             border-radius: 10px;
         }
 
-        /* 2. Elegante, einzeilige Tab-Leiste (horizontal scrollbar statt Zeilenumbruch) */
+        /* 2. Übersichtliche Tab-Leiste (alle Tabs direkt sichtbar mit Zeilenumbruch) */
         .tabs {
             display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            overflow-y: hidden;
-            -webkit-overflow-scrolling: touch;
+            flex-wrap: wrap;
+            overflow: visible;
             gap: 6px;
             margin-bottom: 18px;
-            padding: 0 2px 6px 2px;
+            padding: 0 2px 8px 2px;
             border-bottom: 1px solid var(--border);
-            scrollbar-width: thin;
-            scrollbar-color: var(--border) transparent;
         }
 
         .tabs::-webkit-scrollbar {
@@ -1370,9 +1366,9 @@
                 justify-content: center;
             }
 
-            /* Tabs mobil wieder als sauberes Scroll-Band statt 2-spaltigem Block */
+            /* Tabs mobil ebenfalls alle direkt sichtbar mit Umbruch */
             .tabs {
-                flex-wrap: nowrap;
+                flex-wrap: wrap;
                 gap: 6px;
                 padding-bottom: 8px;
             }
@@ -2494,14 +2490,6 @@
             XLSX.utils.book_append_sheet(wb, ws2, "Loch-Analyse");
 
             XLSX.writeFile(wb, `sonderwertungen_analyse_${getTodayGermanDate()}.xlsx`);
-        }
-            const enteredPin = prompt(`🔐 Sicherheitsabfrage (${actionDescription}):\nBitte gib deinen Admin-PIN ein:`);
-            if (enteredPin === null) return false;
-            if (enteredPin.trim() !== storedPin) {
-                alert("❌ Falscher Admin-PIN! Aktion wurde abgebrochen.");
-                return false;
-            }
-            return true;
         }
 
         function triggerHapticFeedback() {
