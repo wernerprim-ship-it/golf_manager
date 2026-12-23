@@ -1167,6 +1167,410 @@
             }
         }
 
+        
+        /* =====================================================================
+           LAYOUT-FEINSCHLIFF (Modern, aufgeräumt & mobilfreundlich)
+           ===================================================================== */
+
+        /* 1. Ruhigeres, kontrastreicheres Grundlayout */
+        .main-content {
+            padding: 24px 28px;
+            gap: 0;
+        }
+
+        .header-bar {
+            padding: 16px 22px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            gap: 14px;
+        }
+
+        .header-bar h1 {
+            font-size: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .controls {
+            gap: 10px;
+        }
+
+        .tournament-selector-wrapper {
+            padding: 6px 14px;
+            border-radius: 10px;
+        }
+
+        /* 2. Elegante, einzeilige Tab-Leiste (horizontal scrollbar statt Zeilenumbruch) */
+        .tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            gap: 6px;
+            margin-bottom: 18px;
+            padding: 0 2px 6px 2px;
+            border-bottom: 1px solid var(--border);
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+
+        .tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .tabs::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .tab-btn {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-size: 13px;
+            border: 1px solid transparent;
+            background: transparent;
+            transition: all 0.18s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--secondary);
+            border-color: var(--border);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            margin-bottom: 0;
+            box-shadow: 0 2px 8px rgba(30, 83, 56, 0.22);
+        }
+
+        body.dark-mode .tab-btn.active {
+            background: var(--accent);
+            color: #020617;
+            border-color: var(--accent);
+        }
+
+        /* 3. Karten & Tabellen sauberer abstimmen */
+        .card {
+            padding: 20px 22px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 15.5px;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .info-box {
+            padding: 11px 14px;
+            margin-bottom: 16px;
+            font-size: 12.5px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .table-responsive {
+            border-radius: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        th, td {
+            padding: 9px 8px;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+        }
+
+        /* Sticky-Spalte (Spielername) ohne Durchscheinen */
+        table td:nth-child(2),
+        table th:nth-child(2) {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            box-shadow: 3px 0 6px -2px rgba(15, 23, 42, 0.08);
+        }
+
+        table tr:nth-child(even) td:nth-child(2) {
+            background-color: var(--table-even);
+        }
+
+        table tr.highlight-row td:nth-child(2) {
+            background-color: #e6f0eb;
+        }
+
+        body.dark-mode table tr.highlight-row td:nth-child(2) {
+            background-color: #16302a;
+        }
+
+        table th:nth-child(2) {
+            z-index: 4;
+            background-color: var(--bg-main);
+        }
+
+        /* 4. Score-Eingabefelder kompakter & griffiger */
+        .score-grid {
+            gap: 8px;
+        }
+
+        .score-field {
+            padding: 10px 6px;
+            border-radius: 10px;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .score-field input {
+            min-height: 46px;
+            font-size: 19px;
+        }
+
+        .live-sum-box {
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
+        }
+
+        /* 5. Mobile & Tablet Optimierung */
+        @media (max-width: 900px) {
+            .main-content {
+                padding: 62px 12px 24px 12px;
+            }
+
+            .header-bar {
+                padding: 14px 16px;
+                gap: 12px;
+            }
+
+            .controls {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .tournament-selector-wrapper {
+                grid-column: 1 / -1;
+            }
+
+            .controls > div:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .controls select,
+            .theme-toggle-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            /* Tabs mobil wieder als sauberes Scroll-Band statt 2-spaltigem Block */
+            .tabs {
+                flex-wrap: nowrap;
+                gap: 6px;
+                padding-bottom: 8px;
+            }
+
+            .tab-btn {
+                flex: 0 0 auto;
+                padding: 8px 14px;
+                font-size: 12.5px;
+            }
+
+            .card {
+                padding: 16px 14px;
+                border-radius: 12px;
+            }
+
+            .score-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .live-sum-box {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px;
+                font-size: 12px;
+            }
+
+            .quick-score-bar {
+                gap: 6px;
+                padding: 10px 8px calc(10px + env(safe-area-inset-bottom, 0px)) 8px;
+            }
+
+            .quick-score-btn {
+                min-width: 44px;
+                padding: 8px 4px;
+                font-size: 12px;
+            }
+
+            #view-add .btn-panel {
+                margin-bottom: 100px;
+            }
+        }
+
+        
+        /* =====================================================================
+           ERWEITERTE UX- & DESIGN-VERBESSERUNGEN
+           ===================================================================== */
+
+        /* Outdoor-Kontrast */
+        :root {
+            --text-muted: #475569;
+        }
+        .info-box {
+            background-color: rgba(2, 132, 199, 0.1);
+            color: #0c4a6e;
+            border-left-color: #0369a1;
+        }
+
+        /* Spieler-Suche in der Sidebar */
+        .player-search-input {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 12.5px;
+            outline: none;
+            flex-shrink: 0;
+        }
+        .player-search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(30, 83, 56, 0.15);
+        }
+
+        /* Sync-Status-Text */
+        .sync-status-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .sync-status-badge.online {
+            color: #065f46;
+            background: #d1fae5;
+            border-color: #6ee7b7;
+        }
+        .sync-status-badge.offline {
+            color: #991b1b;
+            background: #fee2e2;
+            border-color: #fca5a5;
+        }
+        body.dark-mode .sync-status-badge.online {
+            color: #a7f3d0;
+            background: #064e3b;
+            border-color: #059669;
+        }
+        body.dark-mode .sync-status-badge.offline {
+            color: #fecaca;
+            background: #7f1d1d;
+            border-color: #b91c1c;
+        }
+
+        /* Turnier-Zusammenfassungsstreifen im Leaderboard */
+        .leaderboard-summary-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .summary-pill {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .summary-pill-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+        }
+        .summary-pill-value {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        /* Podiums-Hervorhebung im Leaderboard */
+        .podium-1 td:first-child { background-color: #fef9c3 !important; color: #854d0e !important; font-weight: 800; border-left: 4px solid #eab308 !important; }
+        .podium-2 td:first-child { background-color: #f1f5f9 !important; color: #334155 !important; font-weight: 800; border-left: 4px solid #94a3b8 !important; }
+        .podium-3 td:first-child { background-color: #ffedd5 !important; color: #9a3412 !important; font-weight: 800; border-left: 4px solid #d97706 !important; }
+
+        body.dark-mode .podium-1 td:first-child { background-color: #713f12 !important; color: #fef08a !important; border-left-color: #facc15 !important; }
+        body.dark-mode .podium-2 td:first-child { background-color: #334155 !important; color: #e2e8f0 !important; border-left-color: #cbd5e1 !important; }
+        body.dark-mode .podium-3 td:first-child { background-color: #7c2d12 !important; color: #fed7aa !important; border-left-color: #fb923c !important; }
+
+        /* Hilfs-Buttonleiste über den Score-Feldern */
+        .add-helper-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-helper {
+            background: var(--bg-main);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-helper:hover {
+            border-color: var(--primary);
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        /* Kürzere Tab-Labels auf Mobilgeräten */
+        .tab-label-short { display: none; }
+        .tab-label-full { display: inline; }
+
+        @media (max-width: 900px) {
+            .tab-label-short { display: inline; }
+            .tab-label-full { display: none; }
+
+            /* Quick-Score-Leiste als sauberes 4-Spalten-Grid */
+            .quick-score-bar {
+                display: grid !important;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+                padding: 10px 8px calc(10px + env(safe-area-inset-bottom, 0px)) 8px;
+            }
+            .quick-score-btn {
+                min-width: 0;
+                width: 100%;
+                padding: 8px 4px;
+            }
+            .quick-score-btn.btn-wide-mobile {
+                grid-column: span 2;
+            }
+            #view-add .btn-panel {
+                margin-bottom: 125px;
+            }
+        }
+
         /* PRINT STYLESHEET */
         @media print {
             @page {
@@ -1326,6 +1730,7 @@
             <h3>Spielerliste</h3>
             <span class="player-count-badge" id="player-count-display">0 Spieler</span>
         </div>
+        <input type="text" id="player-search-input" class="player-search-input" placeholder="🔍 Spieler suchen..." oninput="renderPlayerList()">
         <ul class="player-list" id="sidebar-player-list"></ul>
         
         <div class="backup-section">
@@ -1344,6 +1749,8 @@
                 
                 <button class="csv-btn" style="background:#059669 !important;" onclick="exportLeaderboardExcel()">📗 Bestenliste (Excel)</button>
                 <button class="csv-btn" onclick="exportSingleResultsExcel()">📗 Einzelergebnisse (Excel)</button>
+                <button class="csv-btn" style="background:#0d9488 !important;" onclick="exportStatsExcel()">📗 Sonderwertungen (Excel)</button>
+                <button class="backup-btn" style="background:#6366f1 !important; margin-top:6px;" onclick="changeAdminPin()">🔐 Admin-PIN ändern</button>
                 
                 <button class="backup-btn" style="background:#ef4444 !important; margin-top:10px;" onclick="deleteAllRounds()">🚨 Alle Runden des Turniers löschen</button>
                 <button class="backup-btn" style="background:#dc2626 !important; margin-top:6px;" onclick="deleteAllPlayers()">🚨 ALLE SPIELER LÖSCHEN</button>
@@ -1358,7 +1765,8 @@
                 <h1 id="app-title">Eclectic Golf-Turnierserie</h1>
                 <div class="sync-status">
                     <span class="sync-dot" id="sync-dot"></span>
-                    <span>Aktiver Spieler: <strong id="current-player-display" style="color: var(--text);">-</strong></span>
+                    <span id="sync-status-text" class="sync-status-badge">Verbinde...</span>
+                    <span>| Spieler: <strong id="current-player-display" style="color: var(--text);">-</strong></span>
                 </div>
             </div>
             <div class="controls">
@@ -1385,15 +1793,15 @@
         </div>
 
         <div class="tabs">
-            <button class="tab-btn active" id="tab-leaderboard" onclick="switchMainTab('leaderboard')">🏆 Gruppen-Leaderboard</button>
-            <button class="tab-btn" id="tab-singles" onclick="switchMainTab('singles')">📋 Einzelergebnisse</button>
-            <button class="tab-btn" id="tab-matrix" onclick="switchMainTab('matrix')">📊 Einzel-Matrix</button>
-            <button class="tab-btn" id="tab-stats" onclick="switchMainTab('stats')">🎯 Sonderwertungen</button>
-            <button class="tab-btn" id="tab-improved" onclick="switchMainTab('improved')">📈 Meistverbesserter Spieler</button>
-            <button class="tab-btn" id="tab-difficulty" onclick="switchMainTab('difficulty')">⛳ Loch-Analyse</button>
-            <button class="tab-btn" id="tab-add" onclick="switchMainTab('add')">📝 Runde eintragen</button>
-            <button class="tab-btn" id="tab-tournaments" onclick="switchMainTab('tournaments')">🏆 Saisons & Turniere</button>
-            <button class="tab-btn" id="tab-setup" onclick="switchMainTab('setup')">⚙️ Platz-Setup (PAR/HCPI)</button>
+            <button class="tab-btn active" id="tab-leaderboard" onclick="switchMainTab('leaderboard')"><span class="tab-label-full">🏆 Gruppen-Leaderboard</span><span class="tab-label-short">🏆 Leaderboard</span></button>
+            <button class="tab-btn" id="tab-singles" onclick="switchMainTab('singles')"><span class="tab-label-full">📋 Einzelergebnisse</span><span class="tab-label-short">📋 Runden</span></button>
+            <button class="tab-btn" id="tab-matrix" onclick="switchMainTab('matrix')"><span class="tab-label-full">📊 Einzel-Matrix</span><span class="tab-label-short">📊 Matrix</span></button>
+            <button class="tab-btn" id="tab-stats" onclick="switchMainTab('stats')"><span class="tab-label-full">🎯 Sonderwertungen</span><span class="tab-label-short">🎯 Awards</span></button>
+            <button class="tab-btn" id="tab-improved" onclick="switchMainTab('improved')"><span class="tab-label-full">📈 Meistverbesserter Spieler</span><span class="tab-label-short">📈 Fortschritt</span></button>
+            <button class="tab-btn" id="tab-difficulty" onclick="switchMainTab('difficulty')"><span class="tab-label-full">⛳ Loch-Analyse</span><span class="tab-label-short">⛳ Löcher</span></button>
+            <button class="tab-btn" id="tab-add" onclick="switchMainTab('add')"><span class="tab-label-full">📝 Runde eintragen</span><span class="tab-label-short">📝 Eintragen</span></button>
+            <button class="tab-btn" id="tab-tournaments" onclick="switchMainTab('tournaments')"><span class="tab-label-full">🏆 Saisons & Turniere</span><span class="tab-label-short">🏆 Turniere</span></button>
+            <button class="tab-btn" id="tab-setup" onclick="switchMainTab('setup')"><span class="tab-label-full">⚙️ Platz-Setup (PAR/HCPI)</span><span class="tab-label-short">⚙️ Setup</span></button>
         </div>
 
         <!-- VIEW: LEADERBOARD -->
@@ -1404,7 +1812,7 @@
                 <div class="info-box">
                     ℹ️ <strong>Eclectic-Turnier:</strong> Es wird das jeweils beste Ergebnis eines Spielers an jedem Loch über alle absolvierten Runden gewertet. 
                      <a href="https://github.com/wernerprim-ship-it/golf_manager/wiki" 
-					 target="_blank" rel="noopener">Bedienungsanleitung</a> 
+					 target="_blank" rel="noopener"> Hilfe</a> 
                 </div>
                 
                 <div class="sub-tabs">
@@ -1412,6 +1820,7 @@
                     <button class="sub-tab-btn" id="lead-sub-2" onclick="switchSubTab('leaderboard', 'back')">Loch 10 - 18</button>
                     <button class="sub-tab-btn" id="lead-sub-3" onclick="switchSubTab('leaderboard', 'all')">Gesamt (18 Löcher)</button>
                 </div>
+                <div id="leaderboard-summary-strip" class="leaderboard-summary-strip"></div>
                 <div class="table-responsive">
                     <table id="leaderboard-table"></table>
                 </div>
@@ -1697,6 +2106,10 @@
                     <button class="sub-tab-btn" id="add-sub-2" onclick="switchSubTab('add', 'back')">Loch 10 - 18 (Back Nine)</button>
                 </div>
 
+                <div class="add-helper-bar">
+                    <button type="button" class="btn-helper" onclick="fillCurrentNineWithPar()">🎯 Aktuelle 9 auf PAR setzen</button>
+                    <button type="button" class="btn-helper" onclick="copyLastRoundScores()">📋 Letzte Runde kopieren</button>
+                </div>
                 <div class="live-sum-box">
                     <div>Front Nine (1–9): <span id="sum-front">-</span></div>
                     <div>Back Nine (10–18): <span id="sum-back">-</span></div>
@@ -1944,7 +2357,146 @@
 
         window.saveToFirebase = function() {};
 
-        function verifyAdminAction(actionDescription) {
+        
+        async function hashPin(pin) {
+            const msgUint8 = new TextEncoder().encode(pin);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function verifyAdminAction(actionDescription) {
+            const storedHash = localStorage.getItem('eclectic_admin_pin_hash');
+            const legacyPin = localStorage.getItem('eclectic_admin_pin');
+
+            // Migriere Klartext-PIN auf Hash
+            if (legacyPin && !storedHash) {
+                const migrated = await hashPin(legacyPin);
+                localStorage.setItem('eclectic_admin_pin_hash', migrated);
+                localStorage.removeItem('eclectic_admin_pin');
+            }
+
+            const activeHash = localStorage.getItem('eclectic_admin_pin_hash');
+            if (!activeHash) {
+                const newPin = prompt(`🔐 Sicherheits-Schutz (${actionDescription}):\nEs wurde noch kein Admin-PIN festgelegt. Bitte lege jetzt einen PIN (mind. 4 Zeichen) fest:`);
+                if (!newPin || newPin.trim().length < 4) {
+                    alert("❌ Abgebrochen: Der PIN muss mindestens 4 Zeichen lang sein.");
+                    return false;
+                }
+                const newHash = await hashPin(newPin.trim());
+                localStorage.setItem('eclectic_admin_pin_hash', newHash);
+                alert("✅ Admin-PIN verschlüsselt gespeichert.");
+                return true;
+            }
+            const enteredPin = prompt(`🔐 Sicherheitsabfrage (${actionDescription}):\nBitte gib deinen Admin-PIN ein:`);
+            if (enteredPin === null) return false;
+            const enteredHash = await hashPin(enteredPin.trim());
+            if (enteredHash !== activeHash) {
+                alert("❌ Falscher Admin-PIN! Aktion wurde abgebrochen.");
+                return false;
+            }
+            return true;
+        }
+
+        async function changeAdminPin() {
+            const ok = await verifyAdminAction("Admin-PIN ändern");
+            if (!ok) return;
+            const newPin = prompt("🔑 Bitte gib den neuen Admin-PIN (mind. 4 Zeichen) ein:");
+            if (!newPin || newPin.trim().length < 4) {
+                alert("❌ Abgebrochen: Der PIN muss mindestens 4 Zeichen lang sein.");
+                return;
+            }
+            const newHash = await hashPin(newPin.trim());
+            localStorage.setItem('eclectic_admin_pin_hash', newHash);
+            localStorage.removeItem('eclectic_admin_pin');
+            alert("✅ Admin-PIN erfolgreich geändert.");
+        }
+
+        function fillCurrentNineWithPar() {
+            triggerHapticFeedback();
+            const setup = getCurrentCourseSetup();
+            const range = appState.subTabs.add || 'front';
+            const start = range === 'front' ? 0 : 9;
+            const end = range === 'front' ? 9 : 18;
+            for (let i = start; i < end; i++) {
+                const el = document.getElementById(`input-hole-${i}`);
+                if (el) {
+                    el.value = setup.par[i] || 4;
+                    el.classList.add('filled');
+                    el.classList.remove('input-error');
+                }
+            }
+            updateLiveSum();
+        }
+
+        function copyLastRoundScores() {
+            const player = appState.players[appState.activePlayerId];
+            if (!player) { alert("Bitte zuerst einen Spieler auswählen!"); return; }
+            const rounds = getActiveTournamentRounds(player);
+            if (!rounds || rounds.length === 0) { alert("Dieser Spieler hat noch keine Runde in diesem Turnier."); return; }
+            const last = rounds[rounds.length - 1];
+            for (let i = 0; i < 18; i++) {
+                const el = document.getElementById(`input-hole-${i}`);
+                if (el && last.scores && last.scores[i] !== null && last.scores[i] !== undefined) {
+                    el.value = last.scores[i];
+                    el.classList.add('filled');
+                    el.classList.remove('input-error');
+                }
+            }
+            updateLiveSum();
+        }
+
+        function exportStatsExcel() {
+            const setup = getCurrentCourseSetup();
+            const wb = XLSX.utils.book_new();
+            const activeTourney = appState.tournaments[appState.activeTournamentId];
+            const tourneyTitle = activeTourney ? activeTourney.name : "Eclectic Turnier";
+
+            // Sheet 1: Sonderwertungen (Birdie/Eagle)
+            let awardRows = [[`Sonderwertungen - ${tourneyTitle}`], ["Spieler", "Eagles (-2)", "Birdies (-1)", "Pars (0)", "Bogeys (+1)", "D.Bogey+ (+2)", "Summe Birdie/Eagle"]];
+            Object.values(appState.players || {}).forEach(player => {
+                const rounds = getActiveTournamentRounds(player);
+                if (rounds.length === 0) return;
+                let c = { eagle: 0, birdie: 0, par: 0, bogey: 0, dbogey: 0 };
+                rounds.forEach(r => {
+                    for (let i = 0; i < 18; i++) {
+                        const s = r.scores ? r.scores[i] : null;
+                        if (!s || s <= 0) continue;
+                        const d = s - (setup.par[i] || 4);
+                        if (d <= -2) c.eagle++;
+                        else if (d === -1) c.birdie++;
+                        else if (d === 0) c.par++;
+                        else if (d === 1) c.bogey++;
+                        else c.dbogey++;
+                    }
+                });
+                awardRows.push([player.name, c.eagle, c.birdie, c.par, c.bogey, c.dbogey, c.eagle + c.birdie]);
+            });
+            const ws1 = XLSX.utils.aoa_to_sheet(awardRows);
+            XLSX.utils.book_append_sheet(wb, ws1, "Sonderwertungen");
+
+            // Sheet 2: Loch-Analyse
+            let holeRows = [["Loch", "PAR", "HCPI-Index", "Anzahl Runden", "Ø Schläge", "Ø über/unter PAR"]];
+            for (let i = 0; i < 18; i++) {
+                let sum = 0, cnt = 0;
+                Object.values(appState.players || {}).forEach(p => {
+                    getActiveTournamentRounds(p).forEach(r => {
+                        const s = r.scores ? r.scores[i] : null;
+                        if (s && s > 0) { sum += s; cnt++; }
+                    });
+                });
+                if (cnt > 0) {
+                    const avg = sum / cnt;
+                    holeRows.push([`Loch ${i+1}`, setup.par[i] || 4, setup.hcpIndex[i] || (i+1), cnt, Number(avg.toFixed(2)), Number((avg - (setup.par[i] || 4)).toFixed(2))]);
+                }
+            }
+            const ws2 = XLSX.utils.aoa_to_sheet(holeRows);
+            XLSX.utils.book_append_sheet(wb, ws2, "Loch-Analyse");
+
+            XLSX.writeFile(wb, `sonderwertungen_analyse_${getTodayGermanDate()}.xlsx`);
+        }
+
+        function _legacy_verifyAdminAction(actionDescription) {
             const storedPin = localStorage.getItem('eclectic_admin_pin');
             if (!storedPin) {
                 const newPin = prompt(`🔐 Sicherheits-Schutz (${actionDescription}):\nEs wurde noch kein Admin-PIN festgelegt. Bitte lege jetzt einen 4-stelligen PIN fest (oder gib '1234' ein):`);
@@ -2370,9 +2922,10 @@
             
             list.innerHTML = '';
             
-            const sortedPlayers = Object.values(appState.players || {}).sort((a, b) => 
-                (a.name || '').localeCompare(b.name || '', 'de', { sensitivity: 'base' })
-            );
+            const searchVal = (document.getElementById('player-search-input')?.value || '').trim().toLowerCase();
+            const sortedPlayers = Object.values(appState.players || {})
+                .filter(p => !searchVal || (p.name || '').toLowerCase().includes(searchVal))
+                .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'de', { sensitivity: 'base' }));
 
             const countBadge = document.getElementById('player-count-display');
             if (countBadge) countBadge.innerText = `${sortedPlayers.length} Spieler`;
@@ -2641,13 +3194,27 @@
                 }
             });
             
+                        const summaryStrip = document.getElementById('leaderboard-summary-strip');
+            if (summaryStrip) {
+                let totalRounds = 0;
+                Object.values(appState.players || {}).forEach(p => { totalRounds += getActiveTournamentRounds(p).length; });
+                const leaderText = rankedPlayers.length > 0 ? `${escapeHTML(rankedPlayers[0].name)} (${rankedPlayers[0].total})` : '-';
+                summaryStrip.innerHTML = `
+                    <div class="summary-pill"><span class="summary-pill-label">Spieler im Turnier</span><span class="summary-pill-value">${Object.keys(appState.players || {}).length}</span></div>
+                    <div class="summary-pill"><span class="summary-pill-label">Gespielte Runden</span><span class="summary-pill-value">${totalRounds}</span></div>
+                    <div class="summary-pill"><span class="summary-pill-label">Aktueller Führender</span><span class="summary-pill-value">${leaderText}</span></div>
+                `;
+            }
+
             rankedPlayers.forEach((rp, idx) => {
                 const isCurrent = rp.id === appState.activePlayerId ? 'highlight-row' : '';
+                const podiumClass = idx === 0 ? 'podium-1' : (idx === 1 ? 'podium-2' : (idx === 2 ? 'podium-3' : ''));
+                const rankDisplay = idx === 0 ? '🥇 1' : (idx === 1 ? '🥈 2' : (idx === 2 ? '🥉 3' : (idx + 1)));
                 const totalDisplay = rp.playedHoles > 0 ? rp.total : '-';
                 const incompleteTag = !rp.isComplete ? `<span class="incomplete-badge" title="Erst ${rp.playedHoles} von ${expectedHoles} Löchern gespielt">${rp.playedHoles}/${expectedHoles} L.</span>` : '';
                 
-                html += `<tr class="${isCurrent}">
-                    <td>${idx + 1}</td>
+                html += `<tr class="${isCurrent} ${podiumClass}">
+                    <td>${rankDisplay}</td>
                     <td class="text-left"><strong>${escapeHTML(rp.name)}</strong>${incompleteTag}</td>`;
                     
                 for (let i = start; i < end; i++) {
@@ -3895,6 +4462,17 @@
                 appState.players[playerId].rounds = [];
             }
             
+            if (!editingRoundId) {
+                const duplicate = appState.players[playerId].rounds.find(r =>
+                    r.tournamentId === appState.activeTournamentId &&
+                    normalizeToGermanDate(r.date) === date
+                );
+                if (duplicate) {
+                    const proceed = confirm(`⚠️ Für diesen Spieler existiert am ${date} bereits eine Runde im aktuellen Turnier.\n\nTrotzdem als NEUE Runde speichern?`);
+                    if (!proceed) return;
+                }
+            }
+
             if (editingRoundId) {
                 const roundIdx = appState.players[playerId].rounds.findIndex(r => r.id === editingRoundId);
                 if (roundIdx !== -1) {
@@ -4523,6 +5101,8 @@
               dot.classList.toggle('online', isOnline);
               dot.classList.toggle('offline', !isOnline);
               dot.title = isOnline ? "Firebase verbunden (Offline-Cache aktiv)" : "Offline-Modus (Änderungen werden lokal gepuffert)";
+              const txt = document.getElementById("sync-status-text");
+              if (txt) { txt.textContent = isOnline ? "Cloud synchron" : "Offline – lokal gespeichert"; txt.classList.toggle("online", isOnline); txt.classList.toggle("offline", !isOnline); }
           }
       }
 
