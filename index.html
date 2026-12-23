@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Golf-Turnier V 23.12.26</title>
+    <title>Golf-Turnier V 21.11.26</title>
 
     <!-- PWA Meta-Tags & Manifest -->
     <link rel="manifest" href="manifest.json">
@@ -388,7 +388,7 @@
             gap: 8px;
             margin-top: 10px;
             transition: all 0.3s ease;
-            max-height: 240px;
+            max-height: 450px;
             overflow-y: auto;
         }
 
@@ -2141,7 +2141,7 @@
                         <span>⌫</span>
                         <small>Löschen</small>
                     </button>
-                    <button type="button" id="btn-toggle-kbd" class="quick-score-btn" title="Handy-Tastatur ein-/ausschalten" onclick="toggleMobileKeyboard()">
+                    <button type="button" id="btn-toggle-kbd" class="quick-score-btn btn-wide-mobile" title="Handy-Tastatur ein-/ausschalten" onclick="toggleMobileKeyboard()">
                         <span>⌨️</span>
                         <small id="kbd-status-text">Tastatur: Aus</small>
                     </button>
@@ -2495,19 +2495,6 @@
 
             XLSX.writeFile(wb, `sonderwertungen_analyse_${getTodayGermanDate()}.xlsx`);
         }
-
-        function _legacy_verifyAdminAction(actionDescription) {
-            const storedPin = localStorage.getItem('eclectic_admin_pin');
-            if (!storedPin) {
-                const newPin = prompt(`🔐 Sicherheits-Schutz (${actionDescription}):\nEs wurde noch kein Admin-PIN festgelegt. Bitte lege jetzt einen 4-stelligen PIN fest (oder gib '1234' ein):`);
-                if (!newPin || newPin.trim().length < 4) {
-                    alert("❌ Abgebrochen: Der PIN muss mindestens 4 Zeichen lang sein.");
-                    return false;
-                }
-                localStorage.setItem('eclectic_admin_pin', newPin.trim());
-                alert("✅ Admin-PIN gespeichert. Bitte merke dir diesen PIN für zukünftige Löschaktionen.");
-                return true;
-            }
             const enteredPin = prompt(`🔐 Sicherheitsabfrage (${actionDescription}):\nBitte gib deinen Admin-PIN ein:`);
             if (enteredPin === null) return false;
             if (enteredPin.trim() !== storedPin) {
@@ -2827,7 +2814,7 @@
             updateViews();
         }
 
-        function deleteTournament(tournamentId) {
+        async function deleteTournament(tournamentId) {
             if (Object.keys(appState.tournaments).length <= 1) {
                 alert("Es muss mindestens ein Turnier im System verbleiben!");
                 return;
@@ -2836,7 +2823,7 @@
             const tourney = appState.tournaments[tournamentId];
             if (!tourney) return;
 
-            if (!verifyAdminAction(`Turnier "${tourney.name}" löschen`)) return;
+            if (!(await verifyAdminAction(`Turnier "${tourney.name}" löschen`))) return;
             if (!confirm(`Möchten Sie das Turnier "${tourney.name}" und alle zugehörigen Rundenergebnisse wirklich unwiderruflich löschen?`)) return;
 
             delete appState.tournaments[tournamentId];
@@ -3104,8 +3091,8 @@
             updateViews();
         }
 
-        function deleteAllPlayers() {
-            if (!verifyAdminAction("Alle Spieler löschen")) return;
+        async function deleteAllPlayers() {
+            if (!(await verifyAdminAction("Alle Spieler löschen"))) return;
             const modal = document.getElementById('delete-all-players-modal');
             const input = document.getElementById('delete-all-players-input');
             if (input) input.value = '';
@@ -4167,8 +4154,8 @@
             }
         }
 
-        function deleteAllRounds() {
-            if (!verifyAdminAction("Alle Runden des Turniers löschen")) return;
+        async function deleteAllRounds() {
+            if (!(await verifyAdminAction("Alle Runden des Turniers löschen"))) return;
             const activeTourney = appState.tournaments[appState.activeTournamentId];
             const tourneyName = activeTourney ? activeTourney.name : "aktuellen Turnier";
 
@@ -4554,6 +4541,7 @@
 
         function saveSetup() {
             saveSetupQuietly();
+            generateAddScoreInputs();
             alert("Platz-Layout für das aktuelle Turnier erfolgreich aktualisiert!");
             updateViews();
         }
